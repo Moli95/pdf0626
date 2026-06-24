@@ -20,6 +20,7 @@
     --input-bg: #ffffff;
     --accent-new: #7F77DD;
     --pct-overall: #5f5e5a;
+    --signal: #D85A30;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -36,6 +37,7 @@
       --input-bg: #2c2c2a;
       --accent-new: #AFA9EC;
       --pct-overall: #b4b2a9;
+      --signal: #E87A55;
     }
   }
   * { box-sizing: border-box; }
@@ -49,7 +51,8 @@
   }
   .container { max-width: 900px; margin: 0 auto; }
   h1 { font-size: 22px; font-weight: 500; margin: 0 0 0.5rem; }
-  h2 { font-size: 16px; font-weight: 500; margin: 0 0 1rem; }
+  h2 { font-size: 16px; font-weight: 500; margin: 0 0 0.5rem; }
+  .card-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 1rem; }
   .subtitle { color: var(--text-muted); font-size: 14px; margin: 0 0 2rem; }
   .card {
     background: var(--surface);
@@ -68,10 +71,7 @@
   }
   .hint { font-size: 12px; color: var(--text-muted); }
   .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-  button, input, select {
-    font-family: inherit;
-    font-size: 13px;
-  }
+  button, input, select { font-family: inherit; font-size: 13px; }
   button {
     background: var(--btn-bg);
     color: var(--text);
@@ -89,10 +89,7 @@
     color: var(--btn-primary-text);
     border-color: var(--btn-primary);
   }
-  button.primary:hover:not(:disabled) {
-    background: var(--btn-primary);
-    opacity: 0.88;
-  }
+  button.primary:hover:not(:disabled) { background: var(--btn-primary); opacity: 0.88; }
   button.preset.active, button.toggle.active {
     background: var(--btn-active-bg);
     border-color: var(--text-muted);
@@ -105,10 +102,7 @@
     padding: 6px 10px;
     height: 32px;
   }
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--text-muted);
-  }
+  input:focus, select:focus { outline: none; border-color: var(--text-muted); }
   .form-row {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr auto;
@@ -141,21 +135,10 @@
     padding-bottom: 1rem;
     border-bottom: 0.5px solid var(--border);
   }
-  .control-bar:last-of-type {
-    border-bottom: none;
-    margin-bottom: 1.25rem;
-  }
-  .control-bar .presets {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
+  .control-bar:last-of-type { border-bottom: none; margin-bottom: 1.25rem; }
+  .control-bar .presets { display: flex; gap: 6px; flex-wrap: wrap; }
   .control-bar .presets button { padding: 6px 10px; font-size: 12px; }
-  .filter-summary {
-    margin-left: auto;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
+  .filter-summary { margin-left: auto; font-size: 12px; color: var(--text-muted); }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -166,29 +149,18 @@
     margin-bottom: 1rem;
   }
   .legend-item { display: flex; align-items: center; gap: 6px; }
-  .legend-dash {
-    width: 16px;
-    height: 0;
-    border-top: 1.5px dashed currentColor;
-  }
-  .chart-wrapper {
-    position: relative;
-    width: 100%;
-    height: 440px;
-  }
+  .chart-wrapper { position: relative; width: 100%; height: 440px; }
+  .chart-wrapper.pbc { height: 380px; }
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     gap: 12px;
     margin-top: 1.5rem;
   }
-  .stat {
-    background: var(--bg);
-    border-radius: 8px;
-    padding: 1rem;
-  }
-  .stat-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-  .stat-value { font-size: 22px; font-weight: 500; }
+  .stat { background: var(--bg); border-radius: 8px; padding: 1rem; }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-value { font-size: 20px; font-weight: 500; }
+  .stat-value.signal { color: var(--signal); }
   .toast {
     position: fixed;
     bottom: 24px;
@@ -209,11 +181,7 @@
     transition: opacity 0.2s, transform 0.2s;
     z-index: 100;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: auto;
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
   .toast button { padding: 4px 10px; font-size: 12px; }
   footer { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 2rem; }
 </style>
@@ -221,7 +189,7 @@
 <body>
 <div class="container">
   <h1>Czasy realizacji 2024–25</h1>
-  <p class="subtitle">Kliknij punkt, aby usunąć. Dodawaj własne zlecenia, filtruj po dacie, analizuj percentyle.</p>
+  <p class="subtitle">Edycja punktów, filtr daty, percentyle i Process Behaviour Chart.</p>
 
   <div class="card">
     <h2>Dodaj zlecenie</h2>
@@ -248,6 +216,7 @@
   </div>
 
   <div class="card">
+    <h2>Wykres punktowy</h2>
     <div class="control-bar">
       <div class="field">
         <label for="fromDate">Od</label>
@@ -310,6 +279,36 @@
     </div>
   </div>
 
+  <div class="card">
+    <h2>Process Behaviour Chart</h2>
+    <p class="card-desc">
+      Średnia arytmetyczna (CL) ± 2,66 × średni moving range. LNPL ograniczony do ≥ 0.
+      Wartości poza limitami to sygnały specjalnej przyczyny (pomarańczowe punkty).
+    </p>
+    <div class="control-bar">
+      <div class="field">
+        <label>Rozmiar</label>
+        <div class="presets">
+          <button class="toggle pbc-size active" data-size="S">S</button>
+          <button class="toggle pbc-size" data-size="M">M</button>
+          <button class="toggle pbc-size" data-size="L">L</button>
+        </div>
+      </div>
+      <span class="filter-summary" id="pbcFilterSummary"></span>
+    </div>
+    <div class="chart-wrapper pbc">
+      <canvas id="pbc" role="img" aria-label="Process Behaviour Chart"></canvas>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">N</div><div class="stat-value" id="pbcN">—</div></div>
+      <div class="stat"><div class="stat-label">Średnia (CL)</div><div class="stat-value" id="pbcMean">—</div></div>
+      <div class="stat"><div class="stat-label">Średni mR</div><div class="stat-value" id="pbcMR">—</div></div>
+      <div class="stat"><div class="stat-label">UNPL</div><div class="stat-value" id="pbcUNPL">—</div></div>
+      <div class="stat"><div class="stat-label">LNPL</div><div class="stat-value" id="pbcLNPL">—</div></div>
+      <div class="stat"><div class="stat-label">Sygnały</div><div class="stat-value" id="pbcSignals">—</div></div>
+    </div>
+  </div>
+
   <footer>Dane: Lead Times 2024–25</footer>
 </div>
 
@@ -345,7 +344,8 @@ let actionStack = [];
 let filterFrom = null;
 let filterTo = null;
 const enabledPercentiles = new Set();
-let pctMode = 'per-size';  // 'per-size' | 'overall'
+let pctMode = 'per-size';
+let pbcSize = 'S';
 
 const monthsPL = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
@@ -353,6 +353,8 @@ const tickColor = isDark ? '#b4b2a9' : '#5f5e5a';
 const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
 const customStroke = isDark ? '#AFA9EC' : '#7F77DD';
 const overallColor = isDark ? '#b4b2a9' : '#5f5e5a';
+const signalColor = isDark ? '#E87A55' : '#D85A30';
+const signalBorder = isDark ? '#C45A30' : '#993C1D';
 
 const styleMap = {
   S: {bg:'#378ADD', border:'#185FA5', shape:'circle',   radius:6},
@@ -364,7 +366,6 @@ const fmtDate = d => `${d.getDate()} ${monthsPL[d.getMonth()]} ${d.getFullYear()
 const fmtShort = d => `${d.getDate()} ${monthsPL[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
 const median = arr => percentile(arr, 50);
 
-// linear interpolation percentile (R7 / Excel PERCENTILE)
 function percentile(values, p) {
   if (!values.length) return null;
   const s = [...values].sort((a,b) => a-b);
@@ -382,9 +383,7 @@ function inRange(r) {
   return true;
 }
 
-function visibleData() {
-  return active.filter(inRange);
-}
+function visibleData() { return active.filter(inRange); }
 
 function xBounds() {
   const v = visibleData();
@@ -401,6 +400,24 @@ function xBounds() {
   return [xMin, xMax];
 }
 
+// ---------- PBC math ----------
+function calcPBC(points) {
+  // points must be chronologically sorted
+  if (!points.length) return null;
+  const leads = points.map(p => p.lead);
+  const mean = leads.reduce((a,b) => a+b, 0) / leads.length;
+  let mRs = [], avgMR = 0;
+  if (leads.length >= 2) {
+    for (let i = 1; i < leads.length; i++) mRs.push(Math.abs(leads[i] - leads[i-1]));
+    avgMR = mRs.reduce((a,b) => a+b, 0) / mRs.length;
+  }
+  const halfWidth = 2.66 * avgMR;
+  const unpl = mean + halfWidth;
+  const lnpl = Math.max(0, mean - halfWidth);
+  return { mean, avgMR, unpl, lnpl, mRs, n: points.length };
+}
+
+// ---------- scatter chart ----------
 function buildPercentileDatasets() {
   if (enabledPercentiles.size === 0) return [];
   const [xMin, xMax] = xBounds();
@@ -413,50 +430,29 @@ function buildPercentileDatasets() {
     sortedPcts.forEach(p => {
       const val = percentile(v.map(r => r.lead), p);
       if (val === null) return;
-      out.push({
-        type: 'line',
-        label: `P${p}`,
-        data: [{x: xMin, y: val}, {x: xMax, y: val}],
-        borderColor: overallColor,
-        borderWidth: 1.5,
-        borderDash: [6, 4],
-        pointRadius: 0,
-        pointHoverRadius: 0,
-        fill: false,
-        showLine: true,
-        order: -1,
-        _isPercentile: true,
-        _labelText: `P${p}: ${Math.round(val)}`,
-        _color: overallColor
-      });
+      out.push(makeHLine(xMin, xMax, val, `P${p}: ${Math.round(val)}`, overallColor, [6,4]));
     });
   } else {
-    // per-size
     ['S','M','L'].forEach(size => {
       const leads = v.filter(r => r.size === size).map(r => r.lead);
       sortedPcts.forEach(p => {
         const val = percentile(leads, p);
         if (val === null) return;
-        out.push({
-          type: 'line',
-          label: `${size} P${p}`,
-          data: [{x: xMin, y: val}, {x: xMax, y: val}],
-          borderColor: styleMap[size].border,
-          borderWidth: 1.5,
-          borderDash: [6, 4],
-          pointRadius: 0,
-          pointHoverRadius: 0,
-          fill: false,
-          showLine: true,
-          order: -1,
-          _isPercentile: true,
-          _labelText: `${size} P${p}: ${Math.round(val)}`,
-          _color: styleMap[size].border
-        });
+        out.push(makeHLine(xMin, xMax, val, `${size} P${p}: ${Math.round(val)}`, styleMap[size].border, [6,4]));
       });
     });
   }
   return out;
+}
+
+function makeHLine(xMin, xMax, y, label, color, dash) {
+  return {
+    type: 'line', label, _isLine: true,
+    data: [{x: xMin, y}, {x: xMax, y}],
+    borderColor: color, borderWidth: 1.5, borderDash: dash || [],
+    pointRadius: 0, pointHoverRadius: 0, fill: false, showLine: true, order: -1,
+    _labelText: label, _color: color
+  };
 }
 
 function buildScatterDatasets() {
@@ -465,13 +461,8 @@ function buildScatterDatasets() {
     const st = styleMap[size];
     const points = visible.filter(r => r.size === size);
     return {
-      type: 'scatter',
-      label: size,
-      data: points.map(r => ({
-        x: new Date(r.date).getTime(),
-        y: r.lead,
-        _ref: r
-      })),
+      type: 'scatter', label: size,
+      data: points.map(r => ({x: new Date(r.date).getTime(), y: r.lead, _ref: r})),
       backgroundColor: points.map(_ => st.bg),
       borderColor: points.map(r => r.custom ? customStroke : st.border),
       borderWidth: points.map(r => r.custom ? 2.5 : 1),
@@ -483,54 +474,19 @@ function buildScatterDatasets() {
   });
 }
 
-function buildDatasets() {
-  return [...buildPercentileDatasets(), ...buildScatterDatasets()];
-}
-
-function updateStats() {
-  const visible = visibleData();
-  const m = size => {
-    const v = median(visible.filter(r => r.size === size).map(r => r.lead));
-    return v === null ? '—' : `${Math.round(v)} dni`;
-  };
-  document.getElementById('medS').textContent = m('S');
-  document.getElementById('medM').textContent = m('M');
-  document.getElementById('medL').textContent = m('L');
-  document.getElementById('total').textContent = `${visible.length} / ${active.length}`;
-  document.getElementById('undoBtn').disabled = actionStack.length === 0;
-  const isOriginal = active.length === ORIGINAL.length &&
-                     active.every((r,i) => r === ORIGINAL[i] || (!r.custom && r.date === ORIGINAL[i].date && r.size === ORIGINAL[i].size && r.lead === ORIGINAL[i].lead));
-  document.getElementById('resetBtn').disabled = isOriginal;
-
-  const fs = document.getElementById('filterSummary');
-  if (!filterFrom && !filterTo) {
-    fs.textContent = 'Brak filtra';
-  } else {
-    const a = filterFrom ? fmtShort(filterFrom) : '…';
-    const b = filterTo ? fmtShort(filterTo) : '…';
-    fs.textContent = `${a} — ${b}`;
-  }
-}
-
-// custom plugin: draw labels at the right edge of percentile lines
-const percentileLabelPlugin = {
-  id: 'percentileLabels',
+const lineLabelPlugin = {
+  id: 'lineLabels',
   afterDatasetsDraw(chart) {
     const { ctx, chartArea } = chart;
-    const placed = []; // {x, y, height}
+    const placed = [];
     chart.data.datasets.forEach((ds, i) => {
-      if (!ds._isPercentile) return;
+      if (!ds._isLine) return;
       const meta = chart.getDatasetMeta(i);
       if (meta.hidden || !meta.data.length) return;
       const last = meta.data[meta.data.length - 1];
       let y = last.y;
-      // anti-overlap: nudge if too close to another label
-      const lh = 14;
       let tries = 0;
-      while (tries < 20 && placed.some(pp => Math.abs(pp.y - y) < lh)) {
-        y -= 2;
-        tries++;
-      }
+      while (tries < 20 && placed.some(pp => Math.abs(pp.y - y) < 14)) { y -= 2; tries++; }
       placed.push({y});
       ctx.save();
       ctx.fillStyle = ds._color;
@@ -544,31 +500,30 @@ const percentileLabelPlugin = {
   }
 };
 
-const chart = new Chart(document.getElementById('scatter'), {
+const scatterChart = new Chart(document.getElementById('scatter'), {
   type: 'scatter',
-  data: { datasets: buildDatasets() },
-  plugins: [percentileLabelPlugin],
+  data: { datasets: [...buildPercentileDatasets(), ...buildScatterDatasets()] },
+  plugins: [lineLabelPlugin],
   options: {
     responsive: true,
     maintainAspectRatio: false,
-    layout: {padding: {top: 8, right: 70, bottom: 8, left: 8}},
+    layout: {padding: {top: 8, right: 90, bottom: 8, left: 8}},
     onHover: (evt, els) => {
-      // ignore line dataset hovers for cursor
-      const pointEls = els.filter(e => !chart.data.datasets[e.datasetIndex]._isPercentile);
-      evt.native.target.style.cursor = pointEls.length ? 'pointer' : 'default';
+      const pe = els.filter(e => !scatterChart.data.datasets[e.datasetIndex]._isLine);
+      evt.native.target.style.cursor = pe.length ? 'pointer' : 'default';
     },
     onClick: (evt, els) => {
-      const pointEls = els.filter(e => !chart.data.datasets[e.datasetIndex]._isPercentile);
-      if (!pointEls.length) return;
-      const el = pointEls[0];
-      const ds = chart.data.datasets[el.datasetIndex];
+      const pe = els.filter(e => !scatterChart.data.datasets[e.datasetIndex]._isLine);
+      if (!pe.length) return;
+      const el = pe[0];
+      const ds = scatterChart.data.datasets[el.datasetIndex];
       const point = ds.data[el.index];
       if (point && point._ref) deletePoint(point._ref);
     },
     plugins: {
       legend: {display: false},
       tooltip: {
-        filter: (ctx) => !ctx.dataset._isPercentile,
+        filter: (ctx) => !ctx.dataset._isLine,
         callbacks: {
           label: (ctx) => {
             const d = new Date(ctx.parsed.x);
@@ -603,15 +558,173 @@ const chart = new Chart(document.getElementById('scatter'), {
   }
 });
 
+// ---------- PBC chart ----------
+function buildPBCDatasets() {
+  const points = visibleData()
+    .filter(r => r.size === pbcSize)
+    .map(r => ({...r, _ts: new Date(r.date).getTime()}))
+    .sort((a,b) => a._ts - b._ts);
+  const stats = calcPBC(points);
+  const st = styleMap[pbcSize];
+  const datasets = [];
+
+  if (points.length) {
+    const pointColors = points.map(p => {
+      if (!stats) return st.bg;
+      if (p.lead > stats.unpl || p.lead < stats.lnpl) return signalColor;
+      return st.bg;
+    });
+    const pointBorders = points.map(p => {
+      if (!stats) return st.border;
+      if (p.lead > stats.unpl || p.lead < stats.lnpl) return signalBorder;
+      return p.custom ? customStroke : st.border;
+    });
+    const pointSizes = points.map(p => {
+      if (!stats) return st.radius;
+      if (p.lead > stats.unpl || p.lead < stats.lnpl) return st.radius + 2;
+      return p.custom ? st.radius + 1 : st.radius;
+    });
+    datasets.push({
+      type: 'line',
+      label: pbcSize,
+      data: points.map(p => ({x: p._ts, y: p.lead, _ref: p})),
+      borderColor: st.border,
+      borderWidth: 1.5,
+      backgroundColor: pointColors,
+      pointBackgroundColor: pointColors,
+      pointBorderColor: pointBorders,
+      pointBorderWidth: 1.5,
+      pointRadius: pointSizes,
+      pointHoverRadius: pointSizes.map(r => r + 2),
+      pointStyle: st.shape,
+      fill: false,
+      tension: 0,
+      order: 1
+    });
+  }
+
+  if (stats && points.length) {
+    const [xMin, xMax] = [points[0]._ts, points[points.length - 1]._ts];
+    datasets.push(makeHLine(xMin, xMax, stats.mean, `CL: ${Math.round(stats.mean)}`, st.border, []));
+    datasets.push(makeHLine(xMin, xMax, stats.unpl, `UNPL: ${Math.round(stats.unpl)}`, signalColor, [6,4]));
+    datasets.push(makeHLine(xMin, xMax, stats.lnpl, `LNPL: ${Math.round(stats.lnpl)}`, signalColor, [6,4]));
+  }
+  return { datasets, stats, count: points.length };
+}
+
+function updatePBCStats(stats, n, signals) {
+  document.getElementById('pbcN').textContent = n;
+  document.getElementById('pbcMean').textContent = stats ? `${Math.round(stats.mean)} dni` : '—';
+  document.getElementById('pbcMR').textContent  = stats ? `${Math.round(stats.avgMR)} dni` : '—';
+  document.getElementById('pbcUNPL').textContent= stats ? `${Math.round(stats.unpl)} dni` : '—';
+  document.getElementById('pbcLNPL').textContent= stats ? `${Math.round(stats.lnpl)} dni` : '—';
+  const sigEl = document.getElementById('pbcSignals');
+  sigEl.textContent = signals;
+  sigEl.classList.toggle('signal', signals > 0);
+
+  const fs = document.getElementById('pbcFilterSummary');
+  if (!filterFrom && !filterTo) fs.textContent = `Rozmiar ${pbcSize} • cały okres`;
+  else {
+    const a = filterFrom ? fmtShort(filterFrom) : '…';
+    const b = filterTo ? fmtShort(filterTo) : '…';
+    fs.textContent = `Rozmiar ${pbcSize} • ${a} — ${b}`;
+  }
+}
+
+const pbcChart = new Chart(document.getElementById('pbc'), {
+  type: 'line',
+  data: { datasets: [] },
+  plugins: [lineLabelPlugin],
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    layout: {padding: {top: 8, right: 110, bottom: 8, left: 8}},
+    plugins: {
+      legend: {display: false},
+      tooltip: {
+        filter: (ctx) => !ctx.dataset._isLine,
+        callbacks: {
+          label: (ctx) => {
+            const d = new Date(ctx.parsed.x);
+            const ref = ctx.raw._ref;
+            if (!ref) return '';
+            return `${ref.lead} dni (${fmtDate(d)})`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        type: 'linear',
+        title: {display: true, text: 'Data ukończenia', color: tickColor, font: {size: 12}},
+        ticks: {
+          color: tickColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 8,
+          callback: (v) => {
+            const d = new Date(v);
+            return `${monthsPL[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;
+          }
+        },
+        grid: {color: gridColor}
+      },
+      y: {
+        title: {display: true, text: 'Czas realizacji (dni)', color: tickColor, font: {size: 12}},
+        beginAtZero: true,
+        ticks: {color: tickColor},
+        grid: {color: gridColor}
+      }
+    }
+  }
+});
+
+function refreshPBC() {
+  const { datasets, stats, count } = buildPBCDatasets();
+  pbcChart.data.datasets = datasets;
+  pbcChart.update();
+  // count signals
+  let signals = 0;
+  if (stats) {
+    const points = visibleData().filter(r => r.size === pbcSize);
+    signals = points.filter(p => p.lead > stats.unpl || p.lead < stats.lnpl).length;
+  }
+  updatePBCStats(stats, count, signals);
+}
+
+// ---------- shared state ----------
+function updateStats() {
+  const visible = visibleData();
+  const m = size => {
+    const v = median(visible.filter(r => r.size === size).map(r => r.lead));
+    return v === null ? '—' : `${Math.round(v)} dni`;
+  };
+  document.getElementById('medS').textContent = m('S');
+  document.getElementById('medM').textContent = m('M');
+  document.getElementById('medL').textContent = m('L');
+  document.getElementById('total').textContent = `${visible.length} / ${active.length}`;
+  document.getElementById('undoBtn').disabled = actionStack.length === 0;
+  const isOriginal = active.length === ORIGINAL.length &&
+                     active.every((r,i) => r === ORIGINAL[i] || (!r.custom && r.date === ORIGINAL[i].date && r.size === ORIGINAL[i].size && r.lead === ORIGINAL[i].lead));
+  document.getElementById('resetBtn').disabled = isOriginal;
+
+  const fs = document.getElementById('filterSummary');
+  if (!filterFrom && !filterTo) fs.textContent = 'Brak filtra';
+  else {
+    const a = filterFrom ? fmtShort(filterFrom) : '…';
+    const b = filterTo ? fmtShort(filterTo) : '…';
+    fs.textContent = `${a} — ${b}`;
+  }
+}
+
 function refresh() {
-  chart.data.datasets = buildDatasets();
-  chart.options.scales.x.min = filterFrom ? filterFrom.getTime() : undefined;
-  chart.options.scales.x.max = filterTo ? filterTo.getTime() : undefined;
-  chart.update();
+  scatterChart.data.datasets = [...buildPercentileDatasets(), ...buildScatterDatasets()];
+  scatterChart.options.scales.x.min = filterFrom ? filterFrom.getTime() : undefined;
+  scatterChart.options.scales.x.max = filterTo ? filterTo.getTime() : undefined;
+  scatterChart.update();
   updateStats();
+  refreshPBC();
   updatePresetButtons();
   updatePctButtons();
   updateModeButtons();
+  updatePBCSizeButtons();
 }
 
 function deletePoint(ref) {
@@ -638,9 +751,8 @@ function addPoint(date, size, lead) {
 function undo() {
   const last = actionStack.pop();
   if (!last) return;
-  if (last.type === 'delete') {
-    active.splice(Math.min(last.idx, active.length), 0, last.ref);
-  } else if (last.type === 'add') {
+  if (last.type === 'delete') active.splice(Math.min(last.idx, active.length), 0, last.ref);
+  else if (last.type === 'add') {
     const i = active.indexOf(last.ref);
     if (i !== -1) active.splice(i, 1);
   }
@@ -655,7 +767,6 @@ function resetAll() {
   hideToast();
 }
 
-// --- filter ---
 function setFilter(from, to) {
   filterFrom = from;
   filterTo = to;
@@ -688,21 +799,16 @@ function currentPreset() {
 
 function updatePresetButtons() {
   const cur = currentPreset();
-  document.querySelectorAll('.preset').forEach(b => {
-    b.classList.toggle('active', b.dataset.preset === cur);
-  });
+  document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', b.dataset.preset === cur));
 }
-
 function updatePctButtons() {
-  document.querySelectorAll('.pct-toggle').forEach(b => {
-    b.classList.toggle('active', enabledPercentiles.has(parseInt(b.dataset.pct, 10)));
-  });
+  document.querySelectorAll('.pct-toggle').forEach(b => b.classList.toggle('active', enabledPercentiles.has(parseInt(b.dataset.pct, 10))));
 }
-
 function updateModeButtons() {
-  document.querySelectorAll('.mode-toggle').forEach(b => {
-    b.classList.toggle('active', b.dataset.mode === pctMode);
-  });
+  document.querySelectorAll('.mode-toggle').forEach(b => b.classList.toggle('active', b.dataset.mode === pctMode));
+}
+function updatePBCSizeButtons() {
+  document.querySelectorAll('.pbc-size').forEach(b => b.classList.toggle('active', b.dataset.size === pbcSize));
 }
 
 function readDateInputs() {
@@ -727,9 +833,7 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 4000);
 }
-function hideToast() {
-  document.getElementById('toast').classList.remove('show');
-}
+function hideToast() { document.getElementById('toast').classList.remove('show'); }
 
 function handleAdd() {
   const dateEl = document.getElementById('inDate');
@@ -737,16 +841,13 @@ function handleAdd() {
   const leadEl = document.getElementById('inLead');
   const err = document.getElementById('formError');
   err.textContent = '';
-
   const date = dateEl.value;
   const size = sizeEl.value;
   const lead = parseInt(leadEl.value, 10);
-
   if (!date) { err.textContent = 'Podaj datę.'; dateEl.focus(); return; }
   if (!['S','M','L'].includes(size)) { err.textContent = 'Wybierz rozmiar.'; return; }
   if (!Number.isFinite(lead) || lead < 1) { err.textContent = 'Podaj czas realizacji w dniach (liczba ≥ 1).'; leadEl.focus(); return; }
   if (lead > 2000) { err.textContent = 'Czas realizacji za duży (max 2000).'; leadEl.focus(); return; }
-
   addPoint(date, size, lead);
   leadEl.value = '';
   leadEl.focus();
@@ -761,28 +862,16 @@ document.getElementById('resetBtn').addEventListener('click', resetAll);
 document.getElementById('toastUndo').addEventListener('click', undo);
 document.getElementById('fromDate').addEventListener('change', readDateInputs);
 document.getElementById('toDate').addEventListener('change', readDateInputs);
-document.querySelectorAll('.preset').forEach(b => {
-  b.addEventListener('click', () => applyPreset(b.dataset.preset));
-});
-document.querySelectorAll('.pct-toggle').forEach(b => {
-  b.addEventListener('click', () => {
-    const p = parseInt(b.dataset.pct, 10);
-    if (enabledPercentiles.has(p)) enabledPercentiles.delete(p);
-    else enabledPercentiles.add(p);
-    refresh();
-  });
-});
-document.querySelectorAll('.mode-toggle').forEach(b => {
-  b.addEventListener('click', () => {
-    pctMode = b.dataset.mode;
-    refresh();
-  });
-});
+document.querySelectorAll('.preset').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+document.querySelectorAll('.pct-toggle').forEach(b => b.addEventListener('click', () => {
+  const p = parseInt(b.dataset.pct, 10);
+  if (enabledPercentiles.has(p)) enabledPercentiles.delete(p); else enabledPercentiles.add(p);
+  refresh();
+}));
+document.querySelectorAll('.mode-toggle').forEach(b => b.addEventListener('click', () => { pctMode = b.dataset.mode; refresh(); }));
+document.querySelectorAll('.pbc-size').forEach(b => b.addEventListener('click', () => { pbcSize = b.dataset.size; refresh(); }));
 
-updateStats();
-updatePresetButtons();
-updatePctButtons();
-updateModeButtons();
+refresh();
 </script>
 </body>
 </html>
