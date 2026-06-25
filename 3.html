@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prognoza dostarczenia — 6 Epików</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --surface: #FFFFFF;
+    --ink: #0B0E11;
+    --ink-2: #2A2F36;
+    --muted: #6B7079;
+    --line: #E2DED4;
+    --line-strong: #C9C4B6;
+    --accent: #2E3192;
+    --accent-soft: #ECEDFA;
+    --risk: #B91C1C;
+    --risk-soft: #FEE2E2;
+    --success: #15803D;
+    --success-soft: #DCFCE7;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  header.page {
+    border-bottom: 1px solid var(--line);
+    padding: 28px 40px 24px;
+    background: var(--bg);
+  }
+  header.page .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  header.page h1 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  header.page p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 720px;
+  }
+
+  main {
+    padding: 24px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 1000px) {
+    .layout { grid-template-columns: 1fr; }
+    header.page, main { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+  }
+  .card h2 .hint {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+
+  label.field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-2);
+    gap: 12px;
+  }
+  label.field:last-of-type { border-bottom: none; }
+  label.field input {
+    width: 110px;
+    text-align: right;
+    border: 1px solid var(--line-strong);
+    background: #FBFAF6;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  label.field input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+  label.field .unit { color: var(--muted); font-size: 11px; margin-right: 4px; }
+
+  .throughput-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .throughput-wrap input {
+    width: 52px;
+    border: 1px solid var(--line-strong);
+    background: #FBFAF6;
+    padding: 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+  }
+  .throughput-wrap input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .chip-btn {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink-2);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip-btn:hover { background: var(--surface); }
+
+  table.epic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.epic-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.epic-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.epic-table tr:last-child td { border-bottom: none; }
+  table.epic-table input {
+    width: 60px;
+    border: 1px solid var(--line-strong);
+    background: #FBFAF6;
+    padding: 5px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+  }
+  table.epic-table input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  table.epic-table td:first-child { font-weight: 500; }
+
+  .run-btn {
+    width: 100%;
+    background: var(--ink);
+    color: #FFF;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .run-btn:hover { background: #1F2329; }
+  .run-btn:active { transform: translateY(1px); }
+
+  /* Results */
+  .verdict {
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .verdict .gauge {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .verdict .gauge .label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .verdict .gauge .label .pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .verdict .gauge .label .sub {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .verdict .text { flex: 1; }
+  .verdict .text .head {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .verdict .text h3 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .verdict .text p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 14px;
+  }
+  .verdict.status-good h3 { color: var(--success); }
+  .verdict.status-warn h3 { color: var(--warn); }
+  .verdict.status-bad h3 { color: var(--risk); }
+
+  .percentile-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .percentile-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .percentile-card .lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .percentile-card .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: -0.01em;
+  }
+  .percentile-card .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .timeline-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .timeline-wrap h3 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--muted);
+    border: 1px dashed var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .empty-state .big {
+    font-size: 16px;
+    color: var(--ink-2);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i {
+    width: 12px; height: 12px; border-radius: 2px; display: inline-block;
+  }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .row-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .row-actions .note { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div class="eyebrow">Prognoza dostarczenia · Monte Carlo</div>
+  <h1>6 Epików — start 1 lipca 2026</h1>
+  <p>Symulacja oparta na historycznej przepustowości zespołu (8 ostatnich sprintów) z uwzględnieniem focusu 75% i spodziewanego wzrostu we wrześniu. Edytuj parametry po lewej i uruchom prognozę.</p>
+</header>
+
+<main>
+<div class="layout">
+
+  <!-- LEFT: INPUTS -->
+  <aside>
+
+    <div class="card">
+      <h2>Parametry <span class="hint">Ramy czasowe i założenia</span></h2>
+      <label class="field">Data startu <input type="date" id="startDate" value="2026-07-01"></label>
+      <label class="field">Data docelowa <input type="date" id="targetDate" value="2026-10-31"></label>
+      <label class="field">Długość sprintu <span><input type="number" id="sprintDays" value="14" min="1"> <span class="unit">dni</span></span></label>
+      <label class="field">Focus zespołu <span><input type="number" id="focus" value="75" min="1" max="100"> <span class="unit">%</span></span></label>
+      <label class="field">Boost we wrześniu <span><input type="number" id="septBoost" value="20" min="0"> <span class="unit">%</span></span></label>
+      <label class="field">Liczba symulacji <input type="number" id="numSims" value="10000" min="100" step="1000"></label>
+    </div>
+
+    <div class="card">
+      <h2>Historyczna przepustowość <span class="hint">historyjki / sprint</span></h2>
+      <div class="row-actions">
+        <span class="note">Ostatnie 8 sprintów</span>
+        <button class="chip-btn" id="addThroughput">+ sprint</button>
+      </div>
+      <div class="throughput-wrap" id="throughputList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Estymacje epików <span class="hint">historyjki</span></h2>
+      <table class="epic-table">
+        <thead><tr><th>Epik</th><th style="text-align:center">Min</th><th style="text-align:center">Max</th></tr></thead>
+        <tbody id="epicTable"></tbody>
+      </table>
+    </div>
+
+    <button class="run-btn" id="runSim">Uruchom prognozę</button>
+
+  </aside>
+
+  <!-- RIGHT: RESULTS -->
+  <section id="results">
+    <div class="empty-state" id="emptyState">
+      <div class="big">Brak wyników</div>
+      <div>Ustaw parametry po lewej i kliknij „Uruchom prognozę"</div>
+    </div>
+    <div id="resultsContent" style="display:none">
+      <div class="verdict" id="verdict"></div>
+      <div class="percentile-row" id="percentiles"></div>
+      <div class="timeline-wrap">
+        <h3>Prognoza zakończenia per epik</h3>
+        <div id="epicTimeline"></div>
+        <div class="legend">
+          <span><i style="background:#DCFCE7"></i> P50 — mediana</span>
+          <span><i style="background:#BBE7C8"></i> P85 — prawdopodobne</span>
+          <span><i style="background:#86CFA0"></i> P95 — najgorszy scenariusz</span>
+          <span><i style="background:var(--risk);width:2px;height:14px;border-radius:0"></i> data docelowa</span>
+        </div>
+      </div>
+      <div class="timeline-wrap">
+        <h3>Rozkład daty zakończenia całości</h3>
+        <div id="histogram"></div>
+        <div class="footnote">Histogram dat zakończenia ostatniego epiku z <span id="simCountLabel" class="mono"></span> symulacji. Czerwona linia oznacza datę docelową.</div>
+      </div>
+      <div class="timeline-wrap">
+        <h3>Założenia symulacji</h3>
+        <div class="footnote" id="assumptionsText"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<script>
+// ===== INITIAL DATA =====
+const initialThroughput = [3, 4, 5, 4, 2, 7, 4, 5];
+const initialEpics = [
+  { name: 'Epik 1', min: 4, max: 6 },
+  { name: 'Epik 2', min: 3, max: 5 },
+  { name: 'Epik 3', min: 3, max: 4 },
+  { name: 'Epik 4', min: 3, max: 5 },
+  { name: 'Epik 5', min: 4, max: 7 },
+  { name: 'Epik 6', min: 4, max: 8 },
+];
+
+// ===== RENDER INPUTS =====
+function renderThroughput() {
+  const wrap = document.getElementById('throughputList');
+  wrap.innerHTML = '';
+  initialThroughput.forEach((v, i) => {
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.min = 0;
+    input.value = v;
+    input.dataset.idx = i;
+    input.addEventListener('input', e => {
+      initialThroughput[i] = Math.max(0, parseInt(e.target.value) || 0);
+    });
+    input.addEventListener('dblclick', () => {
+      if (initialThroughput.length > 1) {
+        initialThroughput.splice(i, 1);
+        renderThroughput();
+      }
+    });
+    input.title = 'Dwuklik aby usunąć';
+    wrap.appendChild(input);
+  });
+}
+
+function renderEpics() {
+  const tbody = document.getElementById('epicTable');
+  tbody.innerHTML = '';
+  initialEpics.forEach((ep, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${ep.name}</td>
+      <td style="text-align:center"><input type="number" min="0" value="${ep.min}" data-i="${i}" data-k="min"></td>
+      <td style="text-align:center"><input type="number" min="0" value="${ep.max}" data-i="${i}" data-k="max"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const i = +e.target.dataset.i;
+      const k = e.target.dataset.k;
+      initialEpics[i][k] = Math.max(0, parseInt(e.target.value) || 0);
+    });
+  });
+}
+
+document.getElementById('addThroughput').addEventListener('click', () => {
+  const avg = Math.round(initialThroughput.reduce((a,b)=>a+b,0) / initialThroughput.length);
+  initialThroughput.push(avg);
+  renderThroughput();
+});
+
+renderThroughput();
+renderEpics();
+
+// ===== MONTE CARLO =====
+function runSimulation() {
+  const startDate = new Date(document.getElementById('startDate').value);
+  const targetDate = new Date(document.getElementById('targetDate').value);
+  const sprintDays = parseInt(document.getElementById('sprintDays').value) || 14;
+  const focus = (parseInt(document.getElementById('focus').value) || 75) / 100;
+  const septBoost = (parseInt(document.getElementById('septBoost').value) || 0) / 100;
+  const numSims = parseInt(document.getElementById('numSims').value) || 10000;
+
+  const throughputs = initialThroughput.filter(v => !isNaN(v));
+  const epics = initialEpics.map(e => ({ ...e }));
+
+  if (throughputs.length === 0 || epics.length === 0) {
+    alert('Podaj historyczne dane przepustowości i estymacje epików.');
+    return;
+  }
+
+  const epicCompletionDates = epics.map(() => []);
+  const overallCompletionDates = [];
+
+  const MS_DAY = 86400000;
+
+  for (let sim = 0; sim < numSims; sim++) {
+    // Sample epic sizes (uniform between min and max, inclusive)
+    const epicSizes = epics.map(e => {
+      const lo = Math.min(e.min, e.max);
+      const hi = Math.max(e.min, e.max);
+      return Math.floor(lo + Math.random() * (hi - lo + 1));
+    });
+
+    let currentEpicIdx = 0;
+    let currentEpicRemaining = epicSizes[0];
+    let currentDate = new Date(startDate.getTime());
+    const epicEnds = new Array(epics.length).fill(null);
+    let safety = 0;
+
+    while (currentEpicIdx < epicSizes.length && safety < 200) {
+      safety++;
+      // Sample throughput for sprint
+      let base = throughputs[Math.floor(Math.random() * throughputs.length)];
+      let effective = base * focus;
+
+      const sprintEnd = new Date(currentDate.getTime() + sprintDays * MS_DAY);
+      // Boost if sprint ends in September
+      if (sprintEnd.getMonth() === 8) {
+        effective *= (1 + septBoost);
+      }
+
+      // Stochastic rounding
+      const floor = Math.floor(effective);
+      const frac = effective - floor;
+      let storiesLeft = floor + (Math.random() < frac ? 1 : 0);
+
+      // Consume stories across epics
+      while (storiesLeft > 0 && currentEpicIdx < epicSizes.length) {
+        if (storiesLeft >= currentEpicRemaining) {
+          storiesLeft -= currentEpicRemaining;
+          currentEpicRemaining = 0;
+          epicEnds[currentEpicIdx] = new Date(sprintEnd.getTime());
+          currentEpicIdx++;
+          if (currentEpicIdx < epicSizes.length) {
+            currentEpicRemaining = epicSizes[currentEpicIdx];
+          }
+        } else {
+          currentEpicRemaining -= storiesLeft;
+          storiesLeft = 0;
+        }
+      }
+
+      currentDate = sprintEnd;
+    }
+
+    overallCompletionDates.push(currentDate.getTime());
+    epicEnds.forEach((d, i) => {
+      if (d) epicCompletionDates[i].push(d.getTime());
+    });
+  }
+
+  return { overallCompletionDates, epicCompletionDates, targetDate, startDate, numSims, epics };
+}
+
+// ===== STATS =====
+function percentile(sortedArr, p) {
+  if (sortedArr.length === 0) return null;
+  const idx = Math.min(sortedArr.length - 1, Math.floor(p * sortedArr.length));
+  return sortedArr[idx];
+}
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  const months = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function formatDateShort(ts) {
+  const d = new Date(ts);
+  return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+
+// ===== RENDER RESULTS =====
+function renderResults(data) {
+  const { overallCompletionDates, epicCompletionDates, targetDate, startDate, numSims, epics } = data;
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('resultsContent').style.display = 'block';
+
+  const sorted = [...overallCompletionDates].sort((a,b) => a-b);
+  const targetTs = targetDate.getTime();
+  const onTimeCount = sorted.filter(t => t <= targetTs).length;
+  const probOnTime = onTimeCount / sorted.length;
+
+  const p50 = percentile(sorted, 0.5);
+  const p85 = percentile(sorted, 0.85);
+  const p95 = percentile(sorted, 0.95);
+
+  // === Verdict ===
+  let status = 'status-good', headline, message;
+  if (probOnTime >= 0.85) {
+    status = 'status-good';
+    headline = 'Bardzo prawdopodobne dostarczenie w terminie';
+    message = `Z prawdopodobieństwem ${Math.round(probOnTime*100)}% zespół skończy wszystkie 6 epików do ${formatDate(targetTs)}.`;
+  } else if (probOnTime >= 0.6) {
+    status = 'status-warn';
+    headline = 'Szanse umiarkowane — ryzyko poślizgu';
+    message = `Prawdopodobieństwo dostarczenia na czas wynosi ${Math.round(probOnTime*100)}%. Warto przyjrzeć się zakresowi lub zwiększyć focus.`;
+  } else {
+    status = 'status-bad';
+    headline = 'Wysokie ryzyko niedotrzymania terminu';
+    message = `Tylko ${Math.round(probOnTime*100)}% symulacji kończy się przed ${formatDate(targetTs)}. Konieczna korekta zakresu, terminu lub focusu.`;
+  }
+
+  const verdict = document.getElementById('verdict');
+  verdict.className = 'verdict ' + status;
+  const gaugeColor = status === 'status-good' ? 'var(--success)' : status === 'status-warn' ? 'var(--warn)' : 'var(--risk)';
+  const circumference = 2 * Math.PI * 38;
+  const offset = circumference * (1 - probOnTime);
+  verdict.innerHTML = `
+    <div class="gauge">
+      <svg viewBox="0 0 92 92" width="92" height="92">
+        <circle cx="46" cy="46" r="38" fill="none" stroke="var(--line)" stroke-width="8"/>
+        <circle cx="46" cy="46" r="38" fill="none" stroke="${gaugeColor}" stroke-width="8"
+          stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"
+          transform="rotate(-90 46 46)" stroke-linecap="round"/>
+      </svg>
+      <div class="label">
+        <div class="pct">${Math.round(probOnTime*100)}%</div>
+        <div class="sub">na czas</div>
+      </div>
+    </div>
+    <div class="text">
+      <div class="head">Werdykt</div>
+      <h3>${headline}</h3>
+      <p>${message}</p>
+    </div>
+  `;
+
+  // === Percentile cards ===
+  const percentilesEl = document.getElementById('percentiles');
+  percentilesEl.innerHTML = `
+    <div class="percentile-card">
+      <div class="lbl">P50 — mediana</div>
+      <div class="val">${formatDate(p50)}</div>
+      <div class="sub">50% szans, że skończą do tej daty</div>
+    </div>
+    <div class="percentile-card">
+      <div class="lbl">P85 — prawdopodobne</div>
+      <div class="val">${formatDate(p85)}</div>
+      <div class="sub">85% szans, że skończą do tej daty</div>
+    </div>
+    <div class="percentile-card">
+      <div class="lbl">P95 — bezpieczne</div>
+      <div class="val">${formatDate(p95)}</div>
+      <div class="sub">95% szans, że skończą do tej daty</div>
+    </div>
+  `;
+
+  // === Epic timeline ===
+  renderEpicTimeline(epicCompletionDates, epics, startDate, targetDate);
+
+  // === Histogram ===
+  renderHistogram(sorted, targetTs, startDate);
+
+  // === Assumptions ===
+  const focus = document.getElementById('focus').value;
+  const septBoost = document.getElementById('septBoost').value;
+  const sprintDays = document.getElementById('sprintDays').value;
+  const tps = initialThroughput;
+  const avgTp = (tps.reduce((a,b)=>a+b,0) / tps.length).toFixed(2);
+  const minTotal = initialEpics.reduce((s,e)=>s+Math.min(e.min,e.max), 0);
+  const maxTotal = initialEpics.reduce((s,e)=>s+Math.max(e.min,e.max), 0);
+  document.getElementById('assumptionsText').innerHTML = `
+    Sprint <span class="mono">${sprintDays} dni</span>.
+    Średnia historyczna przepustowość: <span class="mono">${avgTp}</span> historyjek/sprint (próbka ${tps.length} sprintów).
+    Focus zespołu: <span class="mono">${focus}%</span> — efektywna przepustowość mnożona przez ${(focus/100).toFixed(2)}.
+    Sprinty kończące się we wrześniu otrzymują boost <span class="mono">+${septBoost}%</span>.
+    Łączny zakres prac: <span class="mono">${minTotal}–${maxTotal}</span> historyjek (losowane z przedziału min–max dla każdego epiku).
+    <br><br>
+    Każda symulacja losuje wielkość każdego epiku (rozkład jednostajny) oraz przepustowość każdego sprintu (losowanie z historii ze zwracaniem), a następnie konsumuje historyjki po kolei, od Epiku 1 do Epiku 6.
+  `;
+  document.getElementById('simCountLabel').textContent = numSims.toLocaleString('pl-PL');
+}
+
+function renderEpicTimeline(epicCompletionDates, epics, startDate, targetDate) {
+  const container = document.getElementById('epicTimeline');
+  container.innerHTML = '';
+  const minTs = startDate.getTime();
+  // determine max - use max p95 + a bit
+  let maxTs = targetDate.getTime();
+  epicCompletionDates.forEach(arr => {
+    const sorted = [...arr].sort((a,b)=>a-b);
+    const p95 = percentile(sorted, 0.97);
+    if (p95 && p95 > maxTs) maxTs = p95;
+  });
+  // pad
+  const pad = (maxTs - minTs) * 0.05;
+  maxTs += pad;
+
+  const W = container.clientWidth || 800;
+  const rowH = 36;
+  const labelW = 80;
+  const rightPad = 20;
+  const chartW = W - labelW - rightPad;
+  const H = epics.length * rowH + 50;
+
+  const tsToX = ts => labelW + ((ts - minTs) / (maxTs - minTs)) * chartW;
+
+  // Build axis ticks (monthly)
+  const ticks = [];
+  const d0 = new Date(minTs);
+  d0.setDate(1);
+  d0.setHours(0,0,0,0);
+  let cur = new Date(d0);
+  while (cur.getTime() <= maxTs) {
+    ticks.push(new Date(cur));
+    cur.setMonth(cur.getMonth() + 1);
+  }
+
+  const monthNames = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block">`;
+
+  // grid lines (month boundaries)
+  ticks.forEach(t => {
+    const x = tsToX(t.getTime());
+    if (x >= labelW && x <= W - rightPad) {
+      svg += `<line x1="${x}" y1="20" x2="${x}" y2="${H-20}" stroke="var(--line)" stroke-width="1"/>`;
+      svg += `<text x="${x}" y="14" font-size="10" fill="var(--muted)" text-anchor="middle" font-family="Inter">${monthNames[t.getMonth()]}</text>`;
+    }
+  });
+
+  // target date line
+  const targetX = tsToX(targetDate.getTime());
+  if (targetX >= labelW && targetX <= W - rightPad) {
+    svg += `<line x1="${targetX}" y1="18" x2="${targetX}" y2="${H-20}" stroke="var(--risk)" stroke-width="2" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${targetX}" y="${H-6}" font-size="10" fill="var(--risk)" text-anchor="middle" font-family="Inter" font-weight="600">cel</text>`;
+  }
+
+  // epic rows
+  epicCompletionDates.forEach((arr, i) => {
+    const sorted = [...arr].sort((a,b) => a-b);
+    if (sorted.length === 0) return;
+    const p10 = percentile(sorted, 0.10);
+    const p50 = percentile(sorted, 0.50);
+    const p85 = percentile(sorted, 0.85);
+    const p95 = percentile(sorted, 0.95);
+
+    const y = 30 + i * rowH;
+    const yMid = y + rowH/2 - 4;
+
+    // label
+    svg += `<text x="${labelW - 10}" y="${yMid + 4}" text-anchor="end" font-size="13" font-weight="500" fill="var(--ink)" font-family="Inter">${epics[i].name}</text>`;
+
+    // P95 band (outer, light)
+    const x10 = tsToX(p10), x95 = tsToX(p95);
+    svg += `<rect x="${x10}" y="${yMid - 8}" width="${x95-x10}" height="16" fill="#86CFA0" opacity="0.45" rx="2"/>`;
+    // P85 band
+    const x85 = tsToX(p85);
+    svg += `<rect x="${x10}" y="${yMid - 8}" width="${x85-x10}" height="16" fill="#BBE7C8" opacity="0.85" rx="2"/>`;
+    // P50 band
+    const x50 = tsToX(p50);
+    svg += `<rect x="${x10}" y="${yMid - 8}" width="${x50-x10}" height="16" fill="#DCFCE7" rx="2"/>`;
+
+    // P50 marker
+    svg += `<line x1="${x50}" y1="${yMid-10}" x2="${x50}" y2="${yMid+10}" stroke="var(--success)" stroke-width="2"/>`;
+
+    // date label
+    svg += `<text x="${x95 + 6}" y="${yMid + 4}" font-size="11" fill="var(--ink-2)" font-family="JetBrains Mono">${formatDateShort(p50)}</text>`;
+  });
+
+  svg += `</svg>`;
+  container.innerHTML = svg;
+}
+
+function renderHistogram(sortedTs, targetTs, startDate) {
+  const container = document.getElementById('histogram');
+  container.innerHTML = '';
+  const minTs = sortedTs[0];
+  const maxTs = sortedTs[sortedTs.length - 1];
+  const range = maxTs - minTs;
+  const numBins = 24;
+  const binSize = range / numBins || 1;
+  const bins = new Array(numBins).fill(0);
+  sortedTs.forEach(t => {
+    let idx = Math.floor((t - minTs) / binSize);
+    if (idx >= numBins) idx = numBins - 1;
+    bins[idx]++;
+  });
+  const maxCount = Math.max(...bins);
+
+  const W = container.clientWidth || 800;
+  const H = 160;
+  const padL = 30, padR = 20, padT = 10, padB = 30;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const barW = chartW / numBins;
+
+  const tsToX = ts => padL + ((ts - minTs) / range) * chartW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="display:block">`;
+
+  bins.forEach((c, i) => {
+    const x = padL + i * barW;
+    const h = (c / maxCount) * chartH;
+    const binStart = minTs + i * binSize;
+    const onTime = binStart <= targetTs;
+    const color = onTime ? 'var(--success)' : 'var(--risk)';
+    const opacity = onTime ? '0.7' : '0.55';
+    svg += `<rect x="${x + 1}" y="${padT + chartH - h}" width="${barW - 2}" height="${h}" fill="${color}" opacity="${opacity}"/>`;
+  });
+
+  // target line
+  if (targetTs >= minTs && targetTs <= maxTs) {
+    const tx = tsToX(targetTs);
+    svg += `<line x1="${tx}" y1="${padT}" x2="${tx}" y2="${padT + chartH}" stroke="var(--risk)" stroke-width="2" stroke-dasharray="4,3"/>`;
+    svg += `<text x="${tx}" y="${padT - 2}" text-anchor="middle" font-size="10" fill="var(--risk)" font-weight="600" font-family="Inter">cel: ${formatDateShort(targetTs)}</text>`;
+  }
+
+  // x axis labels (monthly)
+  const d0 = new Date(minTs);
+  d0.setDate(1);
+  const monthNames = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+  let cur = new Date(d0);
+  cur.setMonth(cur.getMonth() + 1);
+  while (cur.getTime() <= maxTs) {
+    const x = tsToX(cur.getTime());
+    svg += `<line x1="${x}" y1="${padT + chartH}" x2="${x}" y2="${padT + chartH + 4}" stroke="var(--muted)"/>`;
+    svg += `<text x="${x}" y="${padT + chartH + 16}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Inter">${monthNames[cur.getMonth()]} ${String(cur.getFullYear()).slice(2)}</text>`;
+    cur.setMonth(cur.getMonth() + 1);
+  }
+
+  // baseline
+  svg += `<line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="var(--ink-2)" stroke-width="1"/>`;
+
+  svg += `</svg>`;
+  container.innerHTML = svg;
+}
+
+// ===== WIRE UP =====
+document.getElementById('runSim').addEventListener('click', () => {
+  const data = runSimulation();
+  if (data) renderResults(data);
+});
+
+// Auto-run on first load
+window.addEventListener('load', () => {
+  const data = runSimulation();
+  if (data) renderResults(data);
+});
+</script>
+
+</body>
+</html>
