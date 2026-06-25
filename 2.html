@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Przepustowość — wykres X-MR (dzienny + tygodniowy)</title>
+<style>
+  body {
+    font-family: Arial, "Segoe UI", sans-serif;
+    margin: 0; padding: 20px; background: #fafafa; color: #222;
+  }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  .meta { font-size: 13px; color: #555; margin-bottom: 12px; line-height: 1.55; }
+  .meta b { color: #222; }
+  .info {
+    background: #fff; border: 1px solid #e3e3e3; border-radius: 6px;
+    padding: 10px 14px; margin-bottom: 12px; font-size: 13px;
+  }
+  .info table { border-collapse: collapse; margin-top: 6px; }
+  .info td { padding: 3px 18px 3px 0; }
+  .info .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .chart-wrap { background: #fff; border: 1px solid #e3e3e3; border-radius: 6px; padding: 8px; overflow-x: auto; }
+  svg circle:hover, svg path:hover { stroke: #000; stroke-width: 2; cursor: pointer; }
+  small { color:#666; }
+</style>
+</head>
+<body>
+<h1>Przepustowość — karta X-MR (dziennie i tygodniowo)</h1>
+<div class="meta">
+  Zakres: <b>2025-01-07</b> → <b>2025-04-19</b> &nbsp;|&nbsp;
+  Wierszy w pliku: <b>103</b> &nbsp;|&nbsp;
+  Wykluczone weekendy: <b>29</b> &nbsp;|&nbsp;
+  Wykluczone święta PL: <b>0</b> &nbsp;|&nbsp;
+  Dni robocze użyte: <b>74</b>
+</div>
+
+<div class="info">
+  <b>Mediany</b> (linie poziome na wykresie):
+  <table>
+    <tr>
+      <td>Mediana <b>X</b> (z dziennych):</td><td class="num">1.5</td>
+      <td>Mediana <b>X</b> (z tygodniowych median):</td><td class="num">1</td>
+    </tr>
+    <tr>
+      <td>Mediana <b>MR</b> (z dziennych):</td><td class="num">2</td>
+      <td>Mediana <b>MR</b> (z tygodniowych median):</td><td class="num">2</td>
+    </tr>
+  </table>
+  <small>MR = |X<sub>t</sub> − X<sub>t−1</sub>| między kolejnymi dniami roboczymi (po wykluczeniu sobót, niedziel i polskich świąt).
+  Agregacja tygodniowa = mediana wartości z danego tygodnia ISO; punkt rysowany na końcu tygodnia.
+  Najedź kursorem na markery, aby zobaczyć dokładne wartości.</small>
+</div>
+
+<div class="chart-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 665" width="100%" style="background:#fafafa; font-family:Arial, sans-serif;">
+  <g><rect x="70" y="10" width="14" height="3" fill="#1f77b4"/><circle cx="77" cy="11.5" r="3" fill="#1f77b4"/><text x="92" y="16" font-size="12" fill="#222">X dzienne (linia + markery)</text><rect x="336" y="10" width="14" height="3" fill="#0b3d91"/><circle cx="343" cy="11.5" r="3" fill="#0b3d91"/><text x="358" y="16" font-size="12" fill="#222">X tygodniowa mediana (romb)</text><rect x="602" y="10" width="14" height="3" fill="#d62728"/><circle cx="609" cy="11.5" r="3" fill="#d62728"/><text x="624" y="16" font-size="12" fill="#222">MR dzienne</text><rect x="732" y="10" width="14" height="3" fill="#7f1d1d"/><circle cx="739" cy="11.5" r="3" fill="#7f1d1d"/><text x="754" y="16" font-size="12" fill="#222">MR tygodniowa mediana</text></g>
+  <g><rect x="70" y="40" width="1000" height="245" fill="#fff" stroke="#ccc"/>
+<text x="570.0" y="28" text-anchor="middle" font-size="14" font-weight="600">X — Przepustowość (dziennie i tygodniowa mediana)</text>
+<line x1="70" y1="285.0" x2="1070" y2="285.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="289.0" text-anchor="end" font-size="11" fill="#444">0</text>
+<line x1="70" y1="236.0" x2="1070" y2="236.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="240.0" text-anchor="end" font-size="11" fill="#444">4</text>
+<line x1="70" y1="187.0" x2="1070" y2="187.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="191.0" text-anchor="end" font-size="11" fill="#444">8</text>
+<line x1="70" y1="138.0" x2="1070" y2="138.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="142.0" text-anchor="end" font-size="11" fill="#444">12</text>
+<line x1="70" y1="89.0" x2="1070" y2="89.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="93.0" text-anchor="end" font-size="11" fill="#444">16</text>
+<line x1="70" y1="40.0" x2="1070" y2="40.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="44.0" text-anchor="end" font-size="11" fill="#444">20</text>
+<text x="20" y="162.5" font-size="12" fill="#222" text-anchor="middle" transform="rotate(-90 20 162.5)">X (Przepustowość)</text>
+<line x1="317.5" y1="285" x2="317.5" y2="290" stroke="#666"/>
+<text x="317.5" y="305" text-anchor="middle" font-size="11" fill="#444">lut 2025</text>
+<line x1="594.8" y1="285" x2="594.8" y2="290" stroke="#666"/>
+<text x="594.8" y="305" text-anchor="middle" font-size="11" fill="#444">mar 2025</text>
+<line x1="901.7" y1="285" x2="901.7" y2="290" stroke="#666"/>
+<text x="901.7" y="305" text-anchor="middle" font-size="11" fill="#444">kwi 2025</text>
+<line x1="70" y1="266.6" x2="1070" y2="266.6" stroke="#1f77b4" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="1066" y="262.6" text-anchor="end" font-size="11" fill="#1f77b4" font-weight="600">Med. dz. = 1.5</text>
+<line x1="70" y1="272.8" x2="1070" y2="272.8" stroke="#0b3d91" stroke-width="1.5" stroke-dasharray="2,3"/>
+<text x="76" y="268.8" font-size="11" fill="#0b3d91" font-weight="600">Med. tyg. = 1</text>
+<polyline points="70.0,285.0 79.9,260.5 89.8,162.5 99.7,248.2 129.4,260.5 139.3,248.2 149.2,199.2 159.1,285.0 169.0,285.0 198.7,223.8 208.6,260.5 218.5,285.0 228.4,285.0 238.3,285.0 268.0,272.8 277.9,272.8 287.8,285.0 297.7,223.8 307.6,236.0 337.3,199.2 347.2,285.0 357.1,260.5 367.0,260.5 376.9,138.0 406.6,272.8 416.5,285.0 426.4,285.0 436.3,260.5 446.2,138.0 475.9,272.8 485.8,285.0 495.7,285.0 505.6,248.2 515.5,150.2 545.2,211.5 555.1,285.0 565.0,285.0 575.0,211.5 584.9,199.2 614.6,260.5 624.5,285.0 634.4,285.0 644.3,248.2 654.2,223.8 683.9,272.8 693.8,285.0 703.7,285.0 713.6,174.8 723.5,199.2 753.2,248.2 763.1,285.0 773.0,285.0 782.9,236.0 792.8,162.5 822.5,272.8 832.4,285.0 842.3,285.0 852.2,223.8 862.1,272.8 891.8,260.5 901.7,285.0 911.6,285.0 921.5,260.5 931.4,150.2 961.1,272.8 971.0,285.0 980.9,285.0 990.8,223.8 1000.7,260.5 1030.4,272.8 1040.3,285.0 1050.2,285.0 1060.1,236.0 1070.0,199.2" fill="none" stroke="#1f77b4" stroke-width="1.5" opacity="0.8"/>
+<circle cx="70.0" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-07 • dziennie = 0"><title>2025-01-07: 0</title></circle>
+<circle cx="79.9" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-01-08 • dziennie = 2"><title>2025-01-08: 2</title></circle>
+<circle cx="89.8" cy="162.5" r="3" fill="#1f77b4" data-tip="2025-01-09 • dziennie = 10"><title>2025-01-09: 10</title></circle>
+<circle cx="99.7" cy="248.2" r="3" fill="#1f77b4" data-tip="2025-01-10 • dziennie = 3"><title>2025-01-10: 3</title></circle>
+<circle cx="129.4" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-01-13 • dziennie = 2"><title>2025-01-13: 2</title></circle>
+<circle cx="139.3" cy="248.2" r="3" fill="#1f77b4" data-tip="2025-01-14 • dziennie = 3"><title>2025-01-14: 3</title></circle>
+<circle cx="149.2" cy="199.2" r="3" fill="#1f77b4" data-tip="2025-01-15 • dziennie = 7"><title>2025-01-15: 7</title></circle>
+<circle cx="159.1" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-16 • dziennie = 0"><title>2025-01-16: 0</title></circle>
+<circle cx="169.0" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-17 • dziennie = 0"><title>2025-01-17: 0</title></circle>
+<circle cx="198.7" cy="223.8" r="3" fill="#1f77b4" data-tip="2025-01-20 • dziennie = 5"><title>2025-01-20: 5</title></circle>
+<circle cx="208.6" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-01-21 • dziennie = 2"><title>2025-01-21: 2</title></circle>
+<circle cx="218.5" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-22 • dziennie = 0"><title>2025-01-22: 0</title></circle>
+<circle cx="228.4" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-23 • dziennie = 0"><title>2025-01-23: 0</title></circle>
+<circle cx="238.3" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-24 • dziennie = 0"><title>2025-01-24: 0</title></circle>
+<circle cx="268.0" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-01-27 • dziennie = 1"><title>2025-01-27: 1</title></circle>
+<circle cx="277.9" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-01-28 • dziennie = 1"><title>2025-01-28: 1</title></circle>
+<circle cx="287.8" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-01-29 • dziennie = 0"><title>2025-01-29: 0</title></circle>
+<circle cx="297.7" cy="223.8" r="3" fill="#1f77b4" data-tip="2025-01-30 • dziennie = 5"><title>2025-01-30: 5</title></circle>
+<circle cx="307.6" cy="236.0" r="3" fill="#1f77b4" data-tip="2025-01-31 • dziennie = 4"><title>2025-01-31: 4</title></circle>
+<circle cx="337.3" cy="199.2" r="3" fill="#1f77b4" data-tip="2025-02-03 • dziennie = 7"><title>2025-02-03: 7</title></circle>
+<circle cx="347.2" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-04 • dziennie = 0"><title>2025-02-04: 0</title></circle>
+<circle cx="357.1" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-02-05 • dziennie = 2"><title>2025-02-05: 2</title></circle>
+<circle cx="367.0" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-02-06 • dziennie = 2"><title>2025-02-06: 2</title></circle>
+<circle cx="376.9" cy="138.0" r="3" fill="#1f77b4" data-tip="2025-02-07 • dziennie = 12"><title>2025-02-07: 12</title></circle>
+<circle cx="406.6" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-02-10 • dziennie = 1"><title>2025-02-10: 1</title></circle>
+<circle cx="416.5" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-11 • dziennie = 0"><title>2025-02-11: 0</title></circle>
+<circle cx="426.4" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-12 • dziennie = 0"><title>2025-02-12: 0</title></circle>
+<circle cx="436.3" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-02-13 • dziennie = 2"><title>2025-02-13: 2</title></circle>
+<circle cx="446.2" cy="138.0" r="3" fill="#1f77b4" data-tip="2025-02-14 • dziennie = 12"><title>2025-02-14: 12</title></circle>
+<circle cx="475.9" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-02-17 • dziennie = 1"><title>2025-02-17: 1</title></circle>
+<circle cx="485.8" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-18 • dziennie = 0"><title>2025-02-18: 0</title></circle>
+<circle cx="495.7" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-19 • dziennie = 0"><title>2025-02-19: 0</title></circle>
+<circle cx="505.6" cy="248.2" r="3" fill="#1f77b4" data-tip="2025-02-20 • dziennie = 3"><title>2025-02-20: 3</title></circle>
+<circle cx="515.5" cy="150.2" r="3" fill="#1f77b4" data-tip="2025-02-21 • dziennie = 11"><title>2025-02-21: 11</title></circle>
+<circle cx="545.2" cy="211.5" r="3" fill="#1f77b4" data-tip="2025-02-24 • dziennie = 6"><title>2025-02-24: 6</title></circle>
+<circle cx="555.1" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-25 • dziennie = 0"><title>2025-02-25: 0</title></circle>
+<circle cx="565.0" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-02-26 • dziennie = 0"><title>2025-02-26: 0</title></circle>
+<circle cx="575.0" cy="211.5" r="3" fill="#1f77b4" data-tip="2025-02-27 • dziennie = 6"><title>2025-02-27: 6</title></circle>
+<circle cx="584.9" cy="199.2" r="3" fill="#1f77b4" data-tip="2025-02-28 • dziennie = 7"><title>2025-02-28: 7</title></circle>
+<circle cx="614.6" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-03-03 • dziennie = 2"><title>2025-03-03: 2</title></circle>
+<circle cx="624.5" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-04 • dziennie = 0"><title>2025-03-04: 0</title></circle>
+<circle cx="634.4" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-05 • dziennie = 0"><title>2025-03-05: 0</title></circle>
+<circle cx="644.3" cy="248.2" r="3" fill="#1f77b4" data-tip="2025-03-06 • dziennie = 3"><title>2025-03-06: 3</title></circle>
+<circle cx="654.2" cy="223.8" r="3" fill="#1f77b4" data-tip="2025-03-07 • dziennie = 5"><title>2025-03-07: 5</title></circle>
+<circle cx="683.9" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-03-10 • dziennie = 1"><title>2025-03-10: 1</title></circle>
+<circle cx="693.8" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-11 • dziennie = 0"><title>2025-03-11: 0</title></circle>
+<circle cx="703.7" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-12 • dziennie = 0"><title>2025-03-12: 0</title></circle>
+<circle cx="713.6" cy="174.8" r="3" fill="#1f77b4" data-tip="2025-03-13 • dziennie = 9"><title>2025-03-13: 9</title></circle>
+<circle cx="723.5" cy="199.2" r="3" fill="#1f77b4" data-tip="2025-03-14 • dziennie = 7"><title>2025-03-14: 7</title></circle>
+<circle cx="753.2" cy="248.2" r="3" fill="#1f77b4" data-tip="2025-03-17 • dziennie = 3"><title>2025-03-17: 3</title></circle>
+<circle cx="763.1" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-18 • dziennie = 0"><title>2025-03-18: 0</title></circle>
+<circle cx="773.0" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-19 • dziennie = 0"><title>2025-03-19: 0</title></circle>
+<circle cx="782.9" cy="236.0" r="3" fill="#1f77b4" data-tip="2025-03-20 • dziennie = 4"><title>2025-03-20: 4</title></circle>
+<circle cx="792.8" cy="162.5" r="3" fill="#1f77b4" data-tip="2025-03-21 • dziennie = 10"><title>2025-03-21: 10</title></circle>
+<circle cx="822.5" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-03-24 • dziennie = 1"><title>2025-03-24: 1</title></circle>
+<circle cx="832.4" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-25 • dziennie = 0"><title>2025-03-25: 0</title></circle>
+<circle cx="842.3" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-03-26 • dziennie = 0"><title>2025-03-26: 0</title></circle>
+<circle cx="852.2" cy="223.8" r="3" fill="#1f77b4" data-tip="2025-03-27 • dziennie = 5"><title>2025-03-27: 5</title></circle>
+<circle cx="862.1" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-03-28 • dziennie = 1"><title>2025-03-28: 1</title></circle>
+<circle cx="891.8" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-03-31 • dziennie = 2"><title>2025-03-31: 2</title></circle>
+<circle cx="901.7" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-01 • dziennie = 0"><title>2025-04-01: 0</title></circle>
+<circle cx="911.6" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-02 • dziennie = 0"><title>2025-04-02: 0</title></circle>
+<circle cx="921.5" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-04-03 • dziennie = 2"><title>2025-04-03: 2</title></circle>
+<circle cx="931.4" cy="150.2" r="3" fill="#1f77b4" data-tip="2025-04-04 • dziennie = 11"><title>2025-04-04: 11</title></circle>
+<circle cx="961.1" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-04-07 • dziennie = 1"><title>2025-04-07: 1</title></circle>
+<circle cx="971.0" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-08 • dziennie = 0"><title>2025-04-08: 0</title></circle>
+<circle cx="980.9" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-09 • dziennie = 0"><title>2025-04-09: 0</title></circle>
+<circle cx="990.8" cy="223.8" r="3" fill="#1f77b4" data-tip="2025-04-10 • dziennie = 5"><title>2025-04-10: 5</title></circle>
+<circle cx="1000.7" cy="260.5" r="3" fill="#1f77b4" data-tip="2025-04-11 • dziennie = 2"><title>2025-04-11: 2</title></circle>
+<circle cx="1030.4" cy="272.8" r="3" fill="#1f77b4" data-tip="2025-04-14 • dziennie = 1"><title>2025-04-14: 1</title></circle>
+<circle cx="1040.3" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-15 • dziennie = 0"><title>2025-04-15: 0</title></circle>
+<circle cx="1050.2" cy="285.0" r="3" fill="#1f77b4" data-tip="2025-04-16 • dziennie = 0"><title>2025-04-16: 0</title></circle>
+<circle cx="1060.1" cy="236.0" r="3" fill="#1f77b4" data-tip="2025-04-17 • dziennie = 4"><title>2025-04-17: 4</title></circle>
+<circle cx="1070.0" cy="199.2" r="3" fill="#1f77b4" data-tip="2025-04-18 • dziennie = 7"><title>2025-04-18: 7</title></circle>
+<polyline points="99.7,254.4 169.0,260.5 238.3,285.0 307.6,272.8 376.9,260.5 446.2,272.8 515.5,272.8 584.9,211.5 654.2,260.5 723.5,272.8 792.8,248.2 862.1,272.8 931.4,260.5 1000.7,272.8 1070.0,272.8" fill="none" stroke="#0b3d91" stroke-width="2.5"/>
+<path d="M 99.7 248.4 L 105.7 254.4 L 99.7 260.4 L 93.7 254.4 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T2/2025 (koniec 2025-01-10): mediana = 2.5, dni: 4</title></path>
+<path d="M 169.0 254.5 L 175.0 260.5 L 169.0 266.5 L 163.0 260.5 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T3/2025 (koniec 2025-01-17): mediana = 2, dni: 5</title></path>
+<path d="M 238.3 279.0 L 244.3 285.0 L 238.3 291.0 L 232.3 285.0 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T4/2025 (koniec 2025-01-24): mediana = 0, dni: 5</title></path>
+<path d="M 307.6 266.8 L 313.6 272.8 L 307.6 278.8 L 301.6 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T5/2025 (koniec 2025-01-31): mediana = 1, dni: 5</title></path>
+<path d="M 376.9 254.5 L 382.9 260.5 L 376.9 266.5 L 370.9 260.5 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T6/2025 (koniec 2025-02-07): mediana = 2, dni: 5</title></path>
+<path d="M 446.2 266.8 L 452.2 272.8 L 446.2 278.8 L 440.2 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T7/2025 (koniec 2025-02-14): mediana = 1, dni: 5</title></path>
+<path d="M 515.5 266.8 L 521.5 272.8 L 515.5 278.8 L 509.5 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T8/2025 (koniec 2025-02-21): mediana = 1, dni: 5</title></path>
+<path d="M 584.9 205.5 L 590.9 211.5 L 584.9 217.5 L 578.9 211.5 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T9/2025 (koniec 2025-02-28): mediana = 6, dni: 5</title></path>
+<path d="M 654.2 254.5 L 660.2 260.5 L 654.2 266.5 L 648.2 260.5 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T10/2025 (koniec 2025-03-07): mediana = 2, dni: 5</title></path>
+<path d="M 723.5 266.8 L 729.5 272.8 L 723.5 278.8 L 717.5 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T11/2025 (koniec 2025-03-14): mediana = 1, dni: 5</title></path>
+<path d="M 792.8 242.2 L 798.8 248.2 L 792.8 254.2 L 786.8 248.2 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T12/2025 (koniec 2025-03-21): mediana = 3, dni: 5</title></path>
+<path d="M 862.1 266.8 L 868.1 272.8 L 862.1 278.8 L 856.1 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T13/2025 (koniec 2025-03-28): mediana = 1, dni: 5</title></path>
+<path d="M 931.4 254.5 L 937.4 260.5 L 931.4 266.5 L 925.4 260.5 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T14/2025 (koniec 2025-04-04): mediana = 2, dni: 5</title></path>
+<path d="M 1000.7 266.8 L 1006.7 272.8 L 1000.7 278.8 L 994.7 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T15/2025 (koniec 2025-04-11): mediana = 1, dni: 5</title></path>
+<path d="M 1070.0 266.8 L 1076.0 272.8 L 1070.0 278.8 L 1064.0 272.8 Z" fill="#0b3d91" stroke="#fff" stroke-width="1.5"><title>T16/2025 (koniec 2025-04-18): mediana = 1, dni: 5</title></path></g>
+  <g><rect x="70" y="365" width="1000" height="245" fill="#fff" stroke="#ccc"/>
+<text x="570.0" y="353" text-anchor="middle" font-size="14" font-weight="600">MR — Ruchomy rozstęp (dziennie i tygodniowa mediana)</text>
+<line x1="70" y1="610.0" x2="1070" y2="610.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="614.0" text-anchor="end" font-size="11" fill="#444">0</text>
+<line x1="70" y1="561.0" x2="1070" y2="561.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="565.0" text-anchor="end" font-size="11" fill="#444">4</text>
+<line x1="70" y1="512.0" x2="1070" y2="512.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="516.0" text-anchor="end" font-size="11" fill="#444">8</text>
+<line x1="70" y1="463.0" x2="1070" y2="463.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="467.0" text-anchor="end" font-size="11" fill="#444">12</text>
+<line x1="70" y1="414.0" x2="1070" y2="414.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="418.0" text-anchor="end" font-size="11" fill="#444">16</text>
+<line x1="70" y1="365.0" x2="1070" y2="365.0" stroke="#eee" stroke-width="1"/>
+<text x="62" y="369.0" text-anchor="end" font-size="11" fill="#444">20</text>
+<text x="20" y="487.5" font-size="12" fill="#222" text-anchor="middle" transform="rotate(-90 20 487.5)">MR = |X(t) − X(t−1)|</text>
+<line x1="317.5" y1="610" x2="317.5" y2="615" stroke="#666"/>
+<text x="317.5" y="630" text-anchor="middle" font-size="11" fill="#444">lut 2025</text>
+<line x1="594.8" y1="610" x2="594.8" y2="615" stroke="#666"/>
+<text x="594.8" y="630" text-anchor="middle" font-size="11" fill="#444">mar 2025</text>
+<line x1="901.7" y1="610" x2="901.7" y2="615" stroke="#666"/>
+<text x="901.7" y="630" text-anchor="middle" font-size="11" fill="#444">kwi 2025</text>
+<line x1="70" y1="585.5" x2="1070" y2="585.5" stroke="#d62728" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="1066" y="581.5" text-anchor="end" font-size="11" fill="#d62728" font-weight="600">Med. dz. = 2</text>
+<line x1="70" y1="585.5" x2="1070" y2="585.5" stroke="#7f1d1d" stroke-width="1.5" stroke-dasharray="2,3"/>
+<text x="76" y="581.5" font-size="11" fill="#7f1d1d" font-weight="600">Med. tyg. = 2</text>
+<polyline points="79.9,585.5 89.8,512.0 99.7,524.2 129.4,597.8 139.3,597.8 149.2,561.0 159.1,524.2 169.0,610.0 198.7,548.8 208.6,573.2 218.5,585.5 228.4,610.0 238.3,610.0 268.0,597.8 277.9,610.0 287.8,597.8 297.7,548.8 307.6,597.8 337.3,573.2 347.2,524.2 357.1,585.5 367.0,610.0 376.9,487.5 406.6,475.2 416.5,597.8 426.4,610.0 436.3,585.5 446.2,487.5 475.9,475.2 485.8,597.8 495.7,610.0 505.6,573.2 515.5,512.0 545.2,548.8 555.1,536.5 565.0,610.0 575.0,536.5 584.9,597.8 614.6,548.8 624.5,585.5 634.4,610.0 644.3,573.2 654.2,585.5 683.9,561.0 693.8,597.8 703.7,610.0 713.6,499.8 723.5,585.5 753.2,561.0 763.1,573.2 773.0,610.0 782.9,561.0 792.8,536.5 822.5,499.8 832.4,597.8 842.3,610.0 852.2,548.8 862.1,561.0 891.8,597.8 901.7,585.5 911.6,610.0 921.5,585.5 931.4,499.8 961.1,487.5 971.0,597.8 980.9,610.0 990.8,548.8 1000.7,573.2 1030.4,597.8 1040.3,597.8 1050.2,610.0 1060.1,561.0 1070.0,573.2" fill="none" stroke="#d62728" stroke-width="1.5" opacity="0.8"/>
+<circle cx="79.9" cy="585.5" r="3" fill="#d62728" data-tip="2025-01-08 • dziennie = 2"><title>2025-01-08: 2</title></circle>
+<circle cx="89.8" cy="512.0" r="3" fill="#d62728" data-tip="2025-01-09 • dziennie = 8"><title>2025-01-09: 8</title></circle>
+<circle cx="99.7" cy="524.2" r="3" fill="#d62728" data-tip="2025-01-10 • dziennie = 7"><title>2025-01-10: 7</title></circle>
+<circle cx="129.4" cy="597.8" r="3" fill="#d62728" data-tip="2025-01-13 • dziennie = 1"><title>2025-01-13: 1</title></circle>
+<circle cx="139.3" cy="597.8" r="3" fill="#d62728" data-tip="2025-01-14 • dziennie = 1"><title>2025-01-14: 1</title></circle>
+<circle cx="149.2" cy="561.0" r="3" fill="#d62728" data-tip="2025-01-15 • dziennie = 4"><title>2025-01-15: 4</title></circle>
+<circle cx="159.1" cy="524.2" r="3" fill="#d62728" data-tip="2025-01-16 • dziennie = 7"><title>2025-01-16: 7</title></circle>
+<circle cx="169.0" cy="610.0" r="3" fill="#d62728" data-tip="2025-01-17 • dziennie = 0"><title>2025-01-17: 0</title></circle>
+<circle cx="198.7" cy="548.8" r="3" fill="#d62728" data-tip="2025-01-20 • dziennie = 5"><title>2025-01-20: 5</title></circle>
+<circle cx="208.6" cy="573.2" r="3" fill="#d62728" data-tip="2025-01-21 • dziennie = 3"><title>2025-01-21: 3</title></circle>
+<circle cx="218.5" cy="585.5" r="3" fill="#d62728" data-tip="2025-01-22 • dziennie = 2"><title>2025-01-22: 2</title></circle>
+<circle cx="228.4" cy="610.0" r="3" fill="#d62728" data-tip="2025-01-23 • dziennie = 0"><title>2025-01-23: 0</title></circle>
+<circle cx="238.3" cy="610.0" r="3" fill="#d62728" data-tip="2025-01-24 • dziennie = 0"><title>2025-01-24: 0</title></circle>
+<circle cx="268.0" cy="597.8" r="3" fill="#d62728" data-tip="2025-01-27 • dziennie = 1"><title>2025-01-27: 1</title></circle>
+<circle cx="277.9" cy="610.0" r="3" fill="#d62728" data-tip="2025-01-28 • dziennie = 0"><title>2025-01-28: 0</title></circle>
+<circle cx="287.8" cy="597.8" r="3" fill="#d62728" data-tip="2025-01-29 • dziennie = 1"><title>2025-01-29: 1</title></circle>
+<circle cx="297.7" cy="548.8" r="3" fill="#d62728" data-tip="2025-01-30 • dziennie = 5"><title>2025-01-30: 5</title></circle>
+<circle cx="307.6" cy="597.8" r="3" fill="#d62728" data-tip="2025-01-31 • dziennie = 1"><title>2025-01-31: 1</title></circle>
+<circle cx="337.3" cy="573.2" r="3" fill="#d62728" data-tip="2025-02-03 • dziennie = 3"><title>2025-02-03: 3</title></circle>
+<circle cx="347.2" cy="524.2" r="3" fill="#d62728" data-tip="2025-02-04 • dziennie = 7"><title>2025-02-04: 7</title></circle>
+<circle cx="357.1" cy="585.5" r="3" fill="#d62728" data-tip="2025-02-05 • dziennie = 2"><title>2025-02-05: 2</title></circle>
+<circle cx="367.0" cy="610.0" r="3" fill="#d62728" data-tip="2025-02-06 • dziennie = 0"><title>2025-02-06: 0</title></circle>
+<circle cx="376.9" cy="487.5" r="3" fill="#d62728" data-tip="2025-02-07 • dziennie = 10"><title>2025-02-07: 10</title></circle>
+<circle cx="406.6" cy="475.2" r="3" fill="#d62728" data-tip="2025-02-10 • dziennie = 11"><title>2025-02-10: 11</title></circle>
+<circle cx="416.5" cy="597.8" r="3" fill="#d62728" data-tip="2025-02-11 • dziennie = 1"><title>2025-02-11: 1</title></circle>
+<circle cx="426.4" cy="610.0" r="3" fill="#d62728" data-tip="2025-02-12 • dziennie = 0"><title>2025-02-12: 0</title></circle>
+<circle cx="436.3" cy="585.5" r="3" fill="#d62728" data-tip="2025-02-13 • dziennie = 2"><title>2025-02-13: 2</title></circle>
+<circle cx="446.2" cy="487.5" r="3" fill="#d62728" data-tip="2025-02-14 • dziennie = 10"><title>2025-02-14: 10</title></circle>
+<circle cx="475.9" cy="475.2" r="3" fill="#d62728" data-tip="2025-02-17 • dziennie = 11"><title>2025-02-17: 11</title></circle>
+<circle cx="485.8" cy="597.8" r="3" fill="#d62728" data-tip="2025-02-18 • dziennie = 1"><title>2025-02-18: 1</title></circle>
+<circle cx="495.7" cy="610.0" r="3" fill="#d62728" data-tip="2025-02-19 • dziennie = 0"><title>2025-02-19: 0</title></circle>
+<circle cx="505.6" cy="573.2" r="3" fill="#d62728" data-tip="2025-02-20 • dziennie = 3"><title>2025-02-20: 3</title></circle>
+<circle cx="515.5" cy="512.0" r="3" fill="#d62728" data-tip="2025-02-21 • dziennie = 8"><title>2025-02-21: 8</title></circle>
+<circle cx="545.2" cy="548.8" r="3" fill="#d62728" data-tip="2025-02-24 • dziennie = 5"><title>2025-02-24: 5</title></circle>
+<circle cx="555.1" cy="536.5" r="3" fill="#d62728" data-tip="2025-02-25 • dziennie = 6"><title>2025-02-25: 6</title></circle>
+<circle cx="565.0" cy="610.0" r="3" fill="#d62728" data-tip="2025-02-26 • dziennie = 0"><title>2025-02-26: 0</title></circle>
+<circle cx="575.0" cy="536.5" r="3" fill="#d62728" data-tip="2025-02-27 • dziennie = 6"><title>2025-02-27: 6</title></circle>
+<circle cx="584.9" cy="597.8" r="3" fill="#d62728" data-tip="2025-02-28 • dziennie = 1"><title>2025-02-28: 1</title></circle>
+<circle cx="614.6" cy="548.8" r="3" fill="#d62728" data-tip="2025-03-03 • dziennie = 5"><title>2025-03-03: 5</title></circle>
+<circle cx="624.5" cy="585.5" r="3" fill="#d62728" data-tip="2025-03-04 • dziennie = 2"><title>2025-03-04: 2</title></circle>
+<circle cx="634.4" cy="610.0" r="3" fill="#d62728" data-tip="2025-03-05 • dziennie = 0"><title>2025-03-05: 0</title></circle>
+<circle cx="644.3" cy="573.2" r="3" fill="#d62728" data-tip="2025-03-06 • dziennie = 3"><title>2025-03-06: 3</title></circle>
+<circle cx="654.2" cy="585.5" r="3" fill="#d62728" data-tip="2025-03-07 • dziennie = 2"><title>2025-03-07: 2</title></circle>
+<circle cx="683.9" cy="561.0" r="3" fill="#d62728" data-tip="2025-03-10 • dziennie = 4"><title>2025-03-10: 4</title></circle>
+<circle cx="693.8" cy="597.8" r="3" fill="#d62728" data-tip="2025-03-11 • dziennie = 1"><title>2025-03-11: 1</title></circle>
+<circle cx="703.7" cy="610.0" r="3" fill="#d62728" data-tip="2025-03-12 • dziennie = 0"><title>2025-03-12: 0</title></circle>
+<circle cx="713.6" cy="499.8" r="3" fill="#d62728" data-tip="2025-03-13 • dziennie = 9"><title>2025-03-13: 9</title></circle>
+<circle cx="723.5" cy="585.5" r="3" fill="#d62728" data-tip="2025-03-14 • dziennie = 2"><title>2025-03-14: 2</title></circle>
+<circle cx="753.2" cy="561.0" r="3" fill="#d62728" data-tip="2025-03-17 • dziennie = 4"><title>2025-03-17: 4</title></circle>
+<circle cx="763.1" cy="573.2" r="3" fill="#d62728" data-tip="2025-03-18 • dziennie = 3"><title>2025-03-18: 3</title></circle>
+<circle cx="773.0" cy="610.0" r="3" fill="#d62728" data-tip="2025-03-19 • dziennie = 0"><title>2025-03-19: 0</title></circle>
+<circle cx="782.9" cy="561.0" r="3" fill="#d62728" data-tip="2025-03-20 • dziennie = 4"><title>2025-03-20: 4</title></circle>
+<circle cx="792.8" cy="536.5" r="3" fill="#d62728" data-tip="2025-03-21 • dziennie = 6"><title>2025-03-21: 6</title></circle>
+<circle cx="822.5" cy="499.8" r="3" fill="#d62728" data-tip="2025-03-24 • dziennie = 9"><title>2025-03-24: 9</title></circle>
+<circle cx="832.4" cy="597.8" r="3" fill="#d62728" data-tip="2025-03-25 • dziennie = 1"><title>2025-03-25: 1</title></circle>
+<circle cx="842.3" cy="610.0" r="3" fill="#d62728" data-tip="2025-03-26 • dziennie = 0"><title>2025-03-26: 0</title></circle>
+<circle cx="852.2" cy="548.8" r="3" fill="#d62728" data-tip="2025-03-27 • dziennie = 5"><title>2025-03-27: 5</title></circle>
+<circle cx="862.1" cy="561.0" r="3" fill="#d62728" data-tip="2025-03-28 • dziennie = 4"><title>2025-03-28: 4</title></circle>
+<circle cx="891.8" cy="597.8" r="3" fill="#d62728" data-tip="2025-03-31 • dziennie = 1"><title>2025-03-31: 1</title></circle>
+<circle cx="901.7" cy="585.5" r="3" fill="#d62728" data-tip="2025-04-01 • dziennie = 2"><title>2025-04-01: 2</title></circle>
+<circle cx="911.6" cy="610.0" r="3" fill="#d62728" data-tip="2025-04-02 • dziennie = 0"><title>2025-04-02: 0</title></circle>
+<circle cx="921.5" cy="585.5" r="3" fill="#d62728" data-tip="2025-04-03 • dziennie = 2"><title>2025-04-03: 2</title></circle>
+<circle cx="931.4" cy="499.8" r="3" fill="#d62728" data-tip="2025-04-04 • dziennie = 9"><title>2025-04-04: 9</title></circle>
+<circle cx="961.1" cy="487.5" r="3" fill="#d62728" data-tip="2025-04-07 • dziennie = 10"><title>2025-04-07: 10</title></circle>
+<circle cx="971.0" cy="597.8" r="3" fill="#d62728" data-tip="2025-04-08 • dziennie = 1"><title>2025-04-08: 1</title></circle>
+<circle cx="980.9" cy="610.0" r="3" fill="#d62728" data-tip="2025-04-09 • dziennie = 0"><title>2025-04-09: 0</title></circle>
+<circle cx="990.8" cy="548.8" r="3" fill="#d62728" data-tip="2025-04-10 • dziennie = 5"><title>2025-04-10: 5</title></circle>
+<circle cx="1000.7" cy="573.2" r="3" fill="#d62728" data-tip="2025-04-11 • dziennie = 3"><title>2025-04-11: 3</title></circle>
+<circle cx="1030.4" cy="597.8" r="3" fill="#d62728" data-tip="2025-04-14 • dziennie = 1"><title>2025-04-14: 1</title></circle>
+<circle cx="1040.3" cy="597.8" r="3" fill="#d62728" data-tip="2025-04-15 • dziennie = 1"><title>2025-04-15: 1</title></circle>
+<circle cx="1050.2" cy="610.0" r="3" fill="#d62728" data-tip="2025-04-16 • dziennie = 0"><title>2025-04-16: 0</title></circle>
+<circle cx="1060.1" cy="561.0" r="3" fill="#d62728" data-tip="2025-04-17 • dziennie = 4"><title>2025-04-17: 4</title></circle>
+<circle cx="1070.0" cy="573.2" r="3" fill="#d62728" data-tip="2025-04-18 • dziennie = 3"><title>2025-04-18: 3</title></circle>
+<polyline points="99.7,524.2 169.0,597.8 238.3,585.5 307.6,597.8 376.9,573.2 446.2,585.5 515.5,573.2 584.9,548.8 654.2,585.5 723.5,585.5 792.8,561.0 862.1,561.0 931.4,585.5 1000.7,573.2 1070.0,597.8" fill="none" stroke="#7f1d1d" stroke-width="2.5"/>
+<path d="M 99.7 518.2 L 105.7 524.2 L 99.7 530.2 L 93.7 524.2 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T2/2025 (koniec 2025-01-10): mediana = 7, dni: 4</title></path>
+<path d="M 169.0 591.8 L 175.0 597.8 L 169.0 603.8 L 163.0 597.8 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T3/2025 (koniec 2025-01-17): mediana = 1, dni: 5</title></path>
+<path d="M 238.3 579.5 L 244.3 585.5 L 238.3 591.5 L 232.3 585.5 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T4/2025 (koniec 2025-01-24): mediana = 2, dni: 5</title></path>
+<path d="M 307.6 591.8 L 313.6 597.8 L 307.6 603.8 L 301.6 597.8 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T5/2025 (koniec 2025-01-31): mediana = 1, dni: 5</title></path>
+<path d="M 376.9 567.2 L 382.9 573.2 L 376.9 579.2 L 370.9 573.2 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T6/2025 (koniec 2025-02-07): mediana = 3, dni: 5</title></path>
+<path d="M 446.2 579.5 L 452.2 585.5 L 446.2 591.5 L 440.2 585.5 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T7/2025 (koniec 2025-02-14): mediana = 2, dni: 5</title></path>
+<path d="M 515.5 567.2 L 521.5 573.2 L 515.5 579.2 L 509.5 573.2 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T8/2025 (koniec 2025-02-21): mediana = 3, dni: 5</title></path>
+<path d="M 584.9 542.8 L 590.9 548.8 L 584.9 554.8 L 578.9 548.8 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T9/2025 (koniec 2025-02-28): mediana = 5, dni: 5</title></path>
+<path d="M 654.2 579.5 L 660.2 585.5 L 654.2 591.5 L 648.2 585.5 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T10/2025 (koniec 2025-03-07): mediana = 2, dni: 5</title></path>
+<path d="M 723.5 579.5 L 729.5 585.5 L 723.5 591.5 L 717.5 585.5 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T11/2025 (koniec 2025-03-14): mediana = 2, dni: 5</title></path>
+<path d="M 792.8 555.0 L 798.8 561.0 L 792.8 567.0 L 786.8 561.0 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T12/2025 (koniec 2025-03-21): mediana = 4, dni: 5</title></path>
+<path d="M 862.1 555.0 L 868.1 561.0 L 862.1 567.0 L 856.1 561.0 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T13/2025 (koniec 2025-03-28): mediana = 4, dni: 5</title></path>
+<path d="M 931.4 579.5 L 937.4 585.5 L 931.4 591.5 L 925.4 585.5 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T14/2025 (koniec 2025-04-04): mediana = 2, dni: 5</title></path>
+<path d="M 1000.7 567.2 L 1006.7 573.2 L 1000.7 579.2 L 994.7 573.2 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T15/2025 (koniec 2025-04-11): mediana = 3, dni: 5</title></path>
+<path d="M 1070.0 591.8 L 1076.0 597.8 L 1070.0 603.8 L 1064.0 597.8 Z" fill="#7f1d1d" stroke="#fff" stroke-width="1.5"><title>T16/2025 (koniec 2025-04-18): mediana = 1, dni: 5</title></path></g>
+</svg>
+</div>
+</body>
+</html>
